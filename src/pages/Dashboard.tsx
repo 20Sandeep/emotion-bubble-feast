@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import PersonalReview from "@/components/PersonalReview";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import Sidebar from "@/components/Sidebar";
@@ -48,6 +49,10 @@ const Dashboard = () => {
     }
   }, [navigate, toast]);
 
+
+
+
+
   const fetchReviews = useCallback(async (showRefresh = false) => {
     if (showRefresh) {
       setRefreshing(true);
@@ -56,7 +61,7 @@ const Dashboard = () => {
     }
 
     try {
-      // Remove the limit to get all reviews, or increase it if you have large datasets
+      
       const { data, error, count } = await supabase
         .from("reviews")
         .select("*", { count: 'exact' })
@@ -86,6 +91,9 @@ const Dashboard = () => {
     }
   }, [toast]);
 
+
+
+
   useEffect(() => {
     const initializeDashboard = async () => {
       const isAuthenticated = await checkAuth();
@@ -107,6 +115,11 @@ const Dashboard = () => {
       return;
     }
 
+
+
+
+
+
     setGeneratingInsights(true);
     try {
       toast({
@@ -114,7 +127,7 @@ const Dashboard = () => {
         description: "AI is analyzing your reviews!",
       });
       
-      // Add a small delay to show the loading state
+      
       await new Promise(resolve => setTimeout(resolve, 1000));
       navigate("/insights");
     } catch (error: any) {
@@ -128,11 +141,15 @@ const Dashboard = () => {
     }
   };
 
+
+
   const handleRefresh = () => {
     fetchReviews(true);
   };
 
-  // Calculate statistics
+
+
+  
   const stats = {
     total: reviews.length,
     avgScore: reviews.length > 0
@@ -169,7 +186,7 @@ const Dashboard = () => {
       <Sidebar />
       <main className="flex-1 overflow-auto">
         <div className="p-8 space-y-8">
-          {/* Header */}
+          {}
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -204,7 +221,7 @@ const Dashboard = () => {
             </div>
           </motion.div>
 
-          {/* Stats */}
+          {}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -266,7 +283,7 @@ const Dashboard = () => {
             </motion.div>
           </div>
 
-          {/* Bubble Chart */}
+          {}
           {reviews.length > 0 ? (
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
@@ -296,6 +313,8 @@ const Dashboard = () => {
               </div>
             </Card>
           )}
+          <PersonalReview />
+
         </div>
       </main>
     </div>

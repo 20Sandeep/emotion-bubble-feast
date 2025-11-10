@@ -9,7 +9,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/10 via-accent/10 to-secondary/10">
-      {/* Hero Section */}
+      { }
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -17,7 +17,7 @@ const Index = () => {
         className="container mx-auto px-4 pt-20 pb-32"
       >
         <div className="text-center space-y-8 max-w-4xl mx-auto">
-          {/* Logo Animation */}
+          {}
           <motion.div
             initial={{ scale: 0, rotate: -180 }}
             animate={{ scale: 1, rotate: 0 }}
@@ -27,7 +27,7 @@ const Index = () => {
             <UtensilsCrossed className="w-16 h-16 text-white" />
           </motion.div>
 
-          {/* Title */}
+          {}
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -37,7 +37,7 @@ const Index = () => {
             Emotion Bubble Explorer
           </motion.h1>
 
-          {/* Subtitle */}
+          {}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -48,7 +48,7 @@ const Index = () => {
             visualization 🍕
           </motion.p>
 
-          {/* CTA Buttons */}
+          {}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -75,7 +75,7 @@ const Index = () => {
           </motion.div>
         </div>
 
-        {/* Features */}
+        {}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}

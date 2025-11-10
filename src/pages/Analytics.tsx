@@ -63,7 +63,6 @@ const Analytics = () => {
     }
   };
 
-  // Process data for charts
   const emotionDistribution = Object.entries(
     reviews.reduce((acc, review) => {
       acc[review.emotion] = (acc[review.emotion] || 0) + 1;
@@ -80,7 +79,6 @@ const Analytics = () => {
     count: reviews.filter((r) => r.score === score).length,
   }));
 
-  // Group by date for line chart
   const reviewsByDate = reviews.reduce((acc, review) => {
     const date = new Date(review.created_at).toLocaleDateString();
     acc[date] = (acc[date] || 0) + 1;
@@ -124,7 +122,7 @@ const Analytics = () => {
           <p className="text-muted-foreground mb-8">Visual insights from your review data</p>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Emotion Distribution - Pie Chart */}
+            {}
             <Card className="shadow-card">
               <CardHeader>
                 <CardTitle>Emotion Distribution</CardTitle>
@@ -153,7 +151,7 @@ const Analytics = () => {
               </CardContent>
             </Card>
 
-            {/* Score Distribution - Bar Chart */}
+            {}
             <Card className="shadow-card">
               <CardHeader>
                 <CardTitle>Score Distribution</CardTitle>
@@ -173,7 +171,7 @@ const Analytics = () => {
               </CardContent>
             </Card>
 
-            {/* Reviews Timeline - Line Chart */}
+            {}
             <Card className="shadow-card lg:col-span-2">
               <CardHeader>
                 <CardTitle>Reviews Timeline</CardTitle>
